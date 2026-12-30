@@ -26,6 +26,25 @@ function normalizeBotPayload(body) {
   return "No recibimos una respuesta válida.";
 }
 
+let productos = null;
+
+/**
+ * Catálogo completo. Se pide una sola vez y se reutiliza en todas las páginas.
+ * Si falla, el próximo llamado vuelve a intentar.
+ */
+export function getProductos() {
+  productos ??= fetch(`${API_URL}/productos`)
+    .then((res) => {
+      if (!res.ok) throw new Error(`Error ${res.status}`);
+      return res.json();
+    })
+    .catch((error) => {
+      productos = null;
+      throw error;
+    });
+  return productos;
+}
+
 export async function sendMessage(message) {
   try {
     const response = await fetch(`${API_URL}/chat/`, {

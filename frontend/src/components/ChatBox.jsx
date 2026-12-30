@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { sendMessage, newChatSession } from "../services/api";
 import Message from "./Message";
 import InputBox from "./InputBox";
@@ -6,7 +6,7 @@ import InputBox from "./InputBox";
 const SALUDO_INICIAL =
   "Hola, bienvenido a La Tranquera. ¿En qué te puedo ayudar?";
 
-export default function ChatBox() {
+export default function ChatBox({ consulta }) {
   const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -33,6 +33,14 @@ export default function ChatBox() {
       setIsLoading(false);
     }
   };
+
+  // Si se abrió desde un producto, se pregunta por él una sola vez.
+  const enviada = useRef(null);
+  useEffect(() => {
+    if (!consulta || enviada.current === consulta) return;
+    enviada.current = consulta;
+    handleSend(consulta.texto);
+  }, [consulta]);
 
   return (
     <div className="chatbox-content">

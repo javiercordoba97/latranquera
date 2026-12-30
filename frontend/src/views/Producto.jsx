@@ -1,20 +1,11 @@
 import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useProductos } from "../services/useProductos";
 import "../styles/App.css";
 
 export default function Producto() {
   const { id } = useParams();
-  const [producto, setProducto] = useState(null);
-
-  useEffect(() => {
-    fetch("http://localhost:8000/productos")
-      .then(res => res.json())
-      .then(data => {
-        const found = data.find(p => p.id === Number(id));
-        setProducto(found || null);
-      })
-      .catch(() => setProducto(null));
-  }, [id]);
+  const productos = useProductos();
+  const producto = productos.find((p) => p.id === Number(id));
 
   const getImage = (file) =>
     new URL(`../assets/img/${file}`, import.meta.url).href;
@@ -31,13 +22,17 @@ export default function Producto() {
         className="product-image-large"
       />
 
-      <p><strong>Precio:</strong> ${producto.precio}</p>
+      <p><strong>Precio:</strong> ${producto.precio.toLocaleString("es-AR")}</p>
       <p><strong>Talles:</strong> {producto.talles.join(", ")}</p>
       <p><strong>Stock:</strong> {producto.stock} unidades</p>
 
       <button
         className="chat-button"
-        onClick={() => alert("Abrir chatbot con producto preseleccionado (lo hacemos después)")}
+        onClick={() =>
+          window.dispatchEvent(
+            new CustomEvent("consultar-producto", { detail: producto.nombre })
+          )
+        }
       >
         Consultar por este producto
       </button>

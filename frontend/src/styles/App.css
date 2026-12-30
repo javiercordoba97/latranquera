@@ -63,7 +63,7 @@
   padding: 30px;
   padding-top: 20px;
   flex: 1;
-  width: calc(100% - 240px);
+  min-width: 0;
   background: linear-gradient(135deg, #593521, #a38463);
 }
 h2 {
@@ -91,6 +91,7 @@ h2 {
   position: fixed;
   top: 0;
   width: 100%;
+  box-sizing: border-box;
   z-index: 100;
 }
 .logo {
@@ -294,4 +295,104 @@ h2 {
 
 .home-banner {
   display: none;
+}
+
+.estado-catalogo {
+  color: #fbfcfb;
+  text-align: center;
+  font-size: 18px;
+  padding: 40px 0;
+}
+
+/* ============================
+   CELULAR Y TABLET
+============================ */
+
+@media (max-width: 900px) {
+  .header {
+    position: static;
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 24px 16px;
+  }
+
+  .logo {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  .search-input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .content-layout {
+    flex-direction: column;
+    margin-top: 0;
+  }
+
+  /* Las categorías pasan a una fila que se desliza con el dedo. */
+  .sidebar {
+    width: auto;
+    padding: 12px 16px;
+    background: #593521;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: 22px;
+    margin: 0;
+    overflow-x: auto;
+  }
+
+  .sidebar a {
+    display: block;
+    margin-bottom: 0;
+    padding: 8px 0;
+    font-size: 18px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .category-page,
+  .product-page {
+    padding: 0;
+  }
+
+  h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-top: 12px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 14px;
+  }
+
+  .product-image {
+    height: 160px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 20px 96px;
+  }
+
+  .chat-window {
+    right: 16px;
+    left: 16px;
+    width: auto;
+    max-width: 420px;
+    margin-left: auto;
+    height: min(450px, calc(100dvh - 110px));
+  }
 }

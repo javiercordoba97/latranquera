@@ -1,17 +1,10 @@
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useProductos } from "../services/useProductos";
 import "../styles/App.css";
 
 export default function Categoria() {
   const { categoria } = useParams();
-  const [productos, setProductos] = useState([]);
-
-  useEffect(() => {
-    fetch("http://localhost:8000/productos")
-      .then(res => res.json())
-      .then(data => setProductos(data))
-      .catch(() => setProductos([]));
-  }, []);
+  const productos = useProductos();
 
   const filtered = productos.filter(p => p.categoria === categoria);
 
@@ -26,7 +19,7 @@ export default function Categoria() {
       </h2>
 
       {filtered.length === 0 && (
-        <p>No hay productos en esta categoría.</p>
+        <p className="estado-catalogo">No hay productos en esta categoría.</p>
       )}
 
       <div className="product-grid">
@@ -42,7 +35,7 @@ export default function Categoria() {
               className="product-image"
             />
             <h3>{p.nombre}</h3>
-            <p>${p.precio}</p>
+            <p>${p.precio.toLocaleString("es-AR")}</p>
           </Link>
         ))}
       </div>
